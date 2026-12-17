@@ -1,0 +1,103 @@
+
+services:
+  besu1:
+    image: hyperledger/besu:latest
+    container_name: smart-city-besu1
+    command:
+      - --data-path=/var/lib/besu
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/keys/key
+      - --p2p-interface=0.0.0.0
+      - --p2p-host=172.30.0.11
+      - --p2p-port=30303
+      - --rpc-http-enabled
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-api=ETH,NET,WEB3,QBFT
+      - --host-allowlist=*
+      - --rpc-http-cors-origins=all
+    volumes:
+      - ./blockchain/besu/networkFiles/genesis.json:/config/genesis.json:ro
+      - ./blockchain/besu/networkFiles/keys/0x1695e7ec947ce92d0067e6ce0ae306ed112bc18c:/keys:ro
+      - besu1_data:/var/lib/besu
+    ports:
+      - "8545:8545"
+      - "30303:30303/tcp"
+      - "30303:30303/udp"
+    networks:
+      besu_network:
+        ipv4_address: 172.30.0.11
+    restart: unless-stopped
+
+  besu2:
+    image: hyperledger/besu:latest
+    container_name: smart-city-besu2
+    command:
+      - --data-path=/var/lib/besu
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/keys/key
+      - --p2p-interface=0.0.0.0
+      - --p2p-host=172.30.0.12
+      - --p2p-port=30303
+      - --bootnodes=enode://b1a489ac9c15306b9949df306dc35c3082de48647f0bc7531d94563e701643d387509329bf65ed8c11973c9038006f16658fae80873c84ac0ec5b493f1ec71b2@172.30.0.11:30303
+    volumes:
+      - ./blockchain/besu/networkFiles/genesis.json:/config/genesis.json:ro
+      - ./blockchain/besu/networkFiles/keys/0x1ede40480af5fc9311748d75ad40ce97d65009fb:/keys:ro
+      - besu2_data:/var/lib/besu
+    networks:
+      besu_network:
+        ipv4_address: 172.30.0.12
+    restart: unless-stopped
+
+  besu3:
+    image: hyperledger/besu:latest
+    container_name: smart-city-besu3
+    command:
+      - --data-path=/var/lib/besu
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/keys/key
+      - --p2p-interface=0.0.0.0
+      - --p2p-host=172.30.0.13
+      - --p2p-port=30303
+      - --bootnodes=enode://b1a489ac9c15306b9949df306dc35c3082de48647f0bc7531d94563e701643d387509329bf65ed8c11973c9038006f16658fae80873c84ac0ec5b493f1ec71b2@172.30.0.11:30303
+    volumes:
+      - ./blockchain/besu/networkFiles/genesis.json:/config/genesis.json:ro
+      - ./blockchain/besu/networkFiles/keys/0x2f01554321f40a2aa669c21cd0e8c2cd53bf2fe1:/keys:ro
+      - besu3_data:/var/lib/besu
+    networks:
+      besu_network:
+        ipv4_address: 172.30.0.13
+    restart: unless-stopped
+
+  besu4:
+    image: hyperledger/besu:latest
+    container_name: smart-city-besu4
+    command:
+      - --data-path=/var/lib/besu
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/keys/key
+      - --p2p-interface=0.0.0.0
+      - --p2p-host=172.30.0.14
+      - --p2p-port=30303
+      - --bootnodes=enode://b1a489ac9c15306b9949df306dc35c3082de48647f0bc7531d94563e701643d387509329bf65ed8c11973c9038006f16658fae80873c84ac0ec5b493f1ec71b2@172.30.0.11:30303
+    volumes:
+      - ./blockchain/besu/networkFiles/genesis.json:/config/genesis.json:ro
+      - ./blockchain/besu/networkFiles/keys/0xf8304b98328048c570857cbfcd35327817961782:/keys:ro
+      - besu4_data:/var/lib/besu
+    networks:
+      besu_network:
+        ipv4_address: 172.30.0.14
+    restart: unless-stopped
+
+volumes:
+  besu1_data:
+  besu2_data:
+  besu3_data:
+  besu4_data:
+
+networks:
+  besu_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

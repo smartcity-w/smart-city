@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+blockchain/besu/networkFiles/keys/
+node_modules/
+artifacts/
+cache/
+coverage/
+dist/
+build/
+.pytest_cache/
+.DS_Store
+*.log
